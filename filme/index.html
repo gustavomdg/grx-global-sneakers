@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050404">
+<meta name="description" content="Vitrine da Global Sneakers: dez tênis filmados em 3D realista. Gire cada modelo em 360°, escolha o tamanho e monte a sacola. Demonstração sem cobrança.">
+<title>Global Sneakers · Vitrine 360°</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080706'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' fill='none' stroke='%23e9c99a' stroke-width='4' transform='rotate(-23 32 32)'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="fundo" aria-hidden="true"></div>
+<div id="orbita" aria-hidden="true"></div>
+<canvas id="tenis" role="img" aria-label="Tênis em 360°"></canvas>
+
+<header>
+  <button id="marca" class="marca" aria-label="Global Sneakers, voltar à coleção"><span>G L O B A L</span><b>SNEAKERS</b></button>
+  <nav aria-label="Seções">
+    <button id="nColecao" class="ativo" aria-current="page">Coleção</button>
+    <button id="nCatalogo">Catálogo</button>
+    <button id="nEstudio">Estúdio</button>
+  </nav>
+  <button id="voltar" class="voltar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Coleção</button>
+  <div class="ferr">
+    <button id="tela" class="icone" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    <button id="sacola" class="sacola" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15l1.2 13.7H3.3ZM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg><span>Sacola</span><i id="qtd">(0)</i></button>
+  </div>
+</header>
+
+<section id="titulo">
+  <small class="selo"><svg viewBox="0 0 42 27" aria-hidden="true"><g transform="rotate(-23 21 13.5)"><ellipse cx="21" cy="13.5" rx="20" ry="7"/><circle cx="21" cy="13.5" r="11.6"/></g></svg>GRX Intelligence</small>
+  <h1>Global<br>Sneakers</h1>
+  <p id="linha"><b id="nome">Brasa 01</b><span id="preco">R$ 899,90</span></p>
+  <button id="explorar" class="cta">Explorar modelo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>
+</section>
+
+<section id="setas" aria-label="Trocar modelo">
+  <div class="pag"><b id="num">01</b><i><em id="prog"></em></i><span>10</span></div>
+  <button id="ant" class="redondo" aria-label="Modelo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+  <button id="prox" class="redondo" aria-label="Próximo modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</section>
+
+<p id="dica" aria-hidden="true"><svg viewBox="0 0 30 20"><path d="M1 10h7m-4-4-4 4 4 4m21-4h7m-4-4 4 4-4 4"/><rect x="10" y="1" width="10" height="18" rx="5"/><path d="M15 5v4"/></svg><span id="dicaTxt">Arraste para girar</span></p>
+
+<aside id="painel" aria-labelledby="pNome" hidden>
+  <small class="ouro">Global Sneakers · Coleção 01</small>
+  <h2 id="pNome">Brasa 01</h2>
+  <p class="pPreco" id="pPreco">R$ 899,90</p>
+  <p class="pTxt" id="pTxt"></p>
+  <div class="linhaT">Escolha o tamanho <small>BR</small></div>
+  <div id="tamanhos" role="radiogroup" aria-label="Tamanho"></div>
+  <button id="add" class="cta largo">Adicionar à sacola</button>
+  <p id="aviso" role="status" aria-live="polite"></p>
+</aside>
+
+<footer>
+  <button id="demo" class="demo"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 14 8 4 14Z"/></svg></i><b id="demoTxt">Demo</b><span>15s</span></button>
+  <div id="miniaturas" role="listbox" aria-label="Modelos"></div>
+  <button id="reduzir" class="pilula" aria-pressed="false">Reduzir movimento</button>
+</footer>
+
+<dialog id="janela" aria-labelledby="jTitulo">
+  <div class="jTopo"><strong id="jTitulo"></strong><button id="fechar" class="redondo" aria-label="Fechar">×</button></div>
+  <div id="jCorpo"></div>
+</dialog>
+
+<div id="carga" role="status"><b>Global Sneakers</b><span id="cargaTxt">Preparando a vitrine</span><i><em id="cargaBarra"></em></i></div>
+<script src="app.js" defer></script>
+</body>
+</html>
