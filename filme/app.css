@@ -15,7 +15,17 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 body.explorar #fundo{transform:scale(1.06);filter:brightness(.55) blur(2px)}
 
 #orbita{position:fixed;inset:0;pointer-events:none}
-#orbita img{position:absolute;left:0;top:0;width:var(--w);transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r,0deg));transition:transform var(--t),width var(--t),opacity .45s,filter var(--t);opacity:var(--o,1);filter:var(--f,none);will-change:transform}
+#orbita img{position:absolute;left:0;top:0;width:var(--w);transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r,0deg));transition:transform var(--t),width var(--t),opacity .45s;opacity:var(--o,1);will-change:transform}
+/* A escala e a opacidade separam os planos sem desfocar o produto durante a troca. */
+#orbita img.flut{opacity:calc(var(--o,1) * .91)}
+/* Nos navegadores com divisão de comprimentos, só os planos e a opacidade se movem. */
+@supports (transform:scale(calc(1px / 1px))){
+  #orbita img{
+    width:480px;
+    transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r,0deg)) scale(calc(var(--w) / 480px));
+    transition:transform var(--t),opacity .45s;
+  }
+}
 #orbita img.sai{opacity:0}
 body.explorar #orbita img{opacity:0 !important}
 body:not(.reduzir) #orbita img.flut{animation:flutua 7s ease-in-out infinite alternate}
